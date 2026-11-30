@@ -1,0 +1,80 @@
+# The work item: the package lives in the issue (Standards §8.1,
+# POL-FLOW-06). `readiness` fills it; a person may also open it by hand.
+# Issue forms cannot set a label from a field, so whoever opens the
+# issue also adds the matching kind: label (readiness does it). The
+# decider adds `approved` (N3). Editing the body after that voids the
+# approval (POL-READY-02).
+name: Work item
+description: A Feature, Technical, Bug or Maintenance work item. Synthetic examples only, never production data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Add exactly one label: `kind:feature`, `kind:technical`, `kind:bug` or `kind:maintenance`.
+        Would a user, the business or another team notice the change? Yes, or unsure: Feature.
+        The Product Owner adds `approved` to a Feature; any engineer to the other kinds. Edit first, approve last.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Feature
+        - Technical
+        - Bug
+        - Maintenance
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Accountable owner
+      description: GitHub username of a person, never an AI or automation account.
+    validations:
+      required: true
+  - type: input
+    id: idea
+    attributes:
+      label: JPD idea
+      description: Link to the Jira Product Discovery idea, or "none".
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended outcome
+      description: "Feature: the business need and the outcome. Technical: the goal. Bug: observed versus expected behavior. Maintenance: what changes and why."
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: "Feature and Technical: one acceptance criterion per line, each with an ID `<work item ID>-R<nn>` (for example `BDW-19-R01`), marked (manual) when it cannot be tested automatically. Bug: the requirement ID it violates, if any. Maintenance: none."
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Feature and Technical. May be "none".
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Assumptions
+      description: Each labeled business (the Product Owner validates) or technical. AI assumptions stay labeled until confirmed.
+  - type: textarea
+    id: compliance
+    attributes:
+      label: Compliance questions
+      description: Feature only. Each question with the Product Owner's answer. Her `approved` label confirms them (POL-DEC-05).
+  - type: textarea
+    id: rule-content
+    attributes:
+      label: Rule content
+      description: Feature only. Does this change rating, eligibility, binding rule or policy document content? If yes, the Product Owner records the content owner's approval here before approving (POL-DEC-04). AI never fills this.
+  - type: textarea
+    id: ui-reference
+    attributes:
+      label: UI reference
+      description: "Optional, Feature only: the `prototype-ref/` tag, full commit, preview link, path of PROTOTYPE.md at the tag, and departures from the prototype (POL-FLOW-05)."
+  - type: textarea
+    id: delivery-map
+    attributes:
+      label: Delivery map
+      description: Optional. Other repositories or contracts this work needs, with the minimum contract version, and related work items.
